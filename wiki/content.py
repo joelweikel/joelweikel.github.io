@@ -4,7 +4,7 @@ from collections import OrderedDict
 CATEGORIES = OrderedDict([
     ("characters", ("Characters", "The familiar faces, friends, and things trying to end your run.")),
     ("games", ("Games & mechanics", "From the original Scratch game to the jump into three dimensions.")),
-    ("world", ("World & lore", "Places, stories, and the peculiar geography surrounding MMORP.")),
+    ("world", ("World & lore", "Places, stories, companies, and the peculiar geography surrounding MMORP.")),
     ("joeltech", ("Joeltech", "The company, its headquarters, and its extremely ambitious products.")),
 ])
 
@@ -154,12 +154,13 @@ add("spiker", "Spiker", "characters",
 add("slim", "Slim", "characters",
     "The eccentric, dangerous inhabitant of the Derelict Camp.",
     "slim-photo.jpg",
-    facts=[("Home", "[[derelict-camp|Derelict Camp]]"), ("Related to", "[[edina|Edina]]"), ("Reputation", "Dangerous and untrustworthy")],
+    facts=[("Home", "[[derelict-camp|Derelict Camp]]"), ("Related to", "[[edina|Edina]]"), ("Reputation", "Dangerous and untrustworthy"), ("Company", "[[slim-autos|Slim Autos]]")],
     sections=[
         section("About", "Slim is the main inhabitant of the [[derelict-camp|Derelict Camp]] and is described as eccentric, dangerous, and inclined to consume everything in his path. He effectively runs the camp and sometimes wears shades."),
         section("In the stories", "In [[german-story|the German story]], Slim interrupts MMORP and Orange Orange’s visit to the camp. The two escape in MMORP’s MiG-25.",
             "The MMORP 3D notes also include an in-universe story in which a version of [[john-harper|John Harper Tarleton]] is trapped at the camp and consumed by Slim."),
-    ], related=["edina", "derelict-camp", "german-story"])
+        section("Slim Autos", "Slim owns [[slim-autos|Slim Autos]]. Its [[slimrider|SlimRider]] and [[slim-cruiser|Slim Cruiser]] are both playable in [[mmorp-racer|MMORP Racer]] under the Slim Motorsports name."),
+    ], related=["slim-autos", "derelict-camp", "edina", "german-story", "mmorp-racer"])
 add("edina", "Edina", "characters",
     "A beloved camp resident with a misleadingly evil name.",
     "edina.webp",
@@ -179,11 +180,12 @@ add("john-harper", "John Harper Tarleton", "characters",
 add("orange-orange", "Orange Orange", "characters",
     "Tyler, a would-be meme with an urgent need for better Wi-Fi.",
     "orange-orange.webp",
-    facts=[("Real name", "Tyler"), ("Story appearance", "[[german-story|The German Story]]")],
+    facts=[("Real name", "Tyler"), ("Story appearance", "[[german-story|The German Story]]"), ("Company", "Orange Autos")],
     sections=[
         section("About", "Orange Orange, whose real name is Tyler, wanted to become a meme, although it never caught on."),
         section("The German story", "In [[german-story|the German story]], Orange Orange wanders into the Derelict Camp while playing Clash Royale. MMORP offers him better Wi-Fi; after Slim appears, the two leave in a MiG-25."),
-    ], related=["german-story", "mmorp", "slim"], aliases=["tyler", "orange squared"])
+        section("Orange Autos", "Orange Orange owns Orange Autos, a truck manufacturer. He also made the turbo diesel engines that carry the Orange Autos name in [[mmorp-racer|MMORP Racer]]. The garage offers them for the [[gale|Gale]], [[slimrider|SlimRider]], and [[slim-cruiser|Slim Cruiser]]."),
+    ], related=["german-story", "mmorp", "slim", "mmorp-racer", "slim-autos"], aliases=["tyler", "orange squared", "orange autos", "truck manufacturer", "diesel engines"])
 
 add("mmorp-1", "MMORP", "games",
     "The Scratch original: ten levels, countless projectiles, one infamous finale.",
@@ -233,6 +235,24 @@ add("mmorp-3d", "MMORP 3D", "games",
     ], gallery=[("mmorp3d-green.webp", "A green MMORP 3D arena."), ("mmorp3d-red.webp", "A red MMORP 3D arena."), ("mmorp3d-blue.webp", "Enemies in a blue arena.")],
     related=["mmorp", "mmorp-1", "john-harper", "gulper"],
     links=[("View on itch.io", "https://perkanover.itch.io/mmorp-3d")])
+add("mmorp-racer", "MMORP Racer", "games",
+    "A work-in-progress racing game set in the MMORP universe.",
+    "mmorp-racer.webp",
+    alt="A red SlimRider driving through Derelict Camp in MMORP Racer",
+    facts=[("Developer", "Joel Weikel"), ("Status", "In development"), ("Playable builds", "Windows and WebAssembly"), ("Planned platform", "Wii U")],
+    sections=[
+        section("Overview", "MMORP Racer is a racing spin-off set in the MMORP universe. The current build is a driving playtest, with multiplayer planned."),
+        section("Cars", "[[joeltech|Joeltech]] fields the [[gale|Gale]] and the [[maelstrom|Maelstrom]]. [[slim-autos|Slim Autos]] fields the [[slimrider|SlimRider]] and the [[slim-cruiser|Slim Cruiser]] under the Slim Motorsports name."),
+        section("Garage", "Choose paint, aero parts, and an engine before picking a map. [[orange-orange|Orange Orange]] made the Orange Autos turbo diesels available for three of the cars. The Maelstrom has a 67 hp Morris Minor inline-four swap."),
+        section("Maps", bullets=[
+            "Test Grid is an open practice area.",
+            "Dustline Oval is a wide desert circuit with asphalt, dirt, and sand.",
+            "[[derelict-camp|Derelict Camp]] is an endless mountain drive that starts at night.",
+        ]),
+    ], gallery=[("mmorp-racer-garage.webp", "The Slim Cruiser’s garage and the Joeltech inline-five power curve.")],
+    related=["gale", "maelstrom", "slimrider", "slim-cruiser", "derelict-camp"],
+    aliases=["racing game", "racinggame", "dustline oval", "test grid"],
+    links=[("Browser playtest", "https://joelweikel.github.io/RacingGame/"), ("View the source", "https://github.com/joelweikel/RacingGame")])
 add("kafkaesque", "Kafkaesque Game", "games",
     "A sprawling experiment in terrain, vehicles, building, and fracking.",
     "kafkaesque.webp",
@@ -307,21 +327,38 @@ add("german-story", "The German Story", "world",
 add("joeltech", "Joeltech", "joeltech",
     "A company with big ideas and an island headquarters.",
     "joeltech-logo.webp",
-    facts=[("Headquarters", "[[archipelago|Joeltech Archipelago]]"), ("Products", "[[gale|Gale]], [[joeltech-phone|Joeltech Phone]], [[mmorp-1|MMORP]]")],
+    facts=[("Headquarters", "[[archipelago|Joeltech Archipelago]]"), ("Products", "[[gale|Gale]], [[maelstrom|Maelstrom]], [[joeltech-phone|Joeltech Phone]], [[mmorp-1|MMORP]]")],
     sections=[
         section("Overview", "Joeltech is a company in the MMORP universe. Its projects range from the MMORP games to a phone and the Gale supercar, with headquarters on the [[archipelago|Joeltech Archipelago]]."),
-        section("Products", "The [[gale|Gale]] is a high-performance supercar with a Sprat trim. The [[joeltech-phone|Joeltech Phone]] pairs an extraordinary price with a JTX 6090 mobile chip. MMORP is also described in the archive as a Joeltech success."),
+        section("Cars and engines", "Joeltech makes the mid-engine [[gale|Gale]] and gas-turbine hybrid [[maelstrom|Maelstrom]], both playable in [[mmorp-racer|MMORP Racer]]. The company also supplies the 3.0 L turbo inline-five available as a [[slim-cruiser|Slim Cruiser]] engine swap."),
+        section("Other products", "The [[joeltech-phone|Joeltech Phone]] pairs an extraordinary price with a JTX 6090 mobile chip. MMORP is also described in the archive as a Joeltech success."),
     ], gallery=[("joeltech-old-logo.webp", "An alternate Joeltech logo."), ("archipelago.webp", "The Joeltech Archipelago.")],
-    related=["archipelago", "gale", "joeltech-phone", "mmorp-1"])
+    related=["archipelago", "gale", "maelstrom", "joeltech-phone", "mmorp-1", "mmorp-racer"])
 add("gale", "Joeltech Gale", "joeltech",
-    "A twincharged V8 supercar with an even more ambitious Sprat trim.",
-    "gale.webp",
-    facts=[("Manufacturer", "[[joeltech|Joeltech]]"), ("Engine", "Twincharged V8"), ("Base output", "1,000 hp"), ("Base 0–60 mph", "3.0 seconds")],
+    "Joeltech’s 2+2, mid-engine V8 supercar in MMORP Racer.",
+    "gale-racer.webp",
+    alt="A blue Joeltech Gale with a rear wing on Dustline Oval",
+    facts=[("Manufacturer", "[[joeltech|Joeltech]]"), ("Stock engine", "Naturally aspirated 3.9 L flat-plane V8"), ("Seating", "2+2"),
+           ("Drive", "AWD, 30:70 front to rear"), ("Appears in", "[[mmorp-racer|MMORP Racer]]")],
     sections=[
-        section("Overview", "The Gale is a Joeltech supercar powered by a twincharged Joeltech V8. The base model is rated in the project notes at 1,000 horsepower and a 0–60 mph time of 3.0 seconds."),
-        section("Gale Sprat", "The Gale Sprat raises the stated output to 1,670 horsepower and the 0–60 mph time to 2.1 seconds. It also has a 170-horsepower electric motor driving the front wheels."),
-    ], gallery=[("gale-sprat.webp", "The Gale Sprat."), ("gale-powertrain.webp", "The Gale’s powertrain and chassis."), ("gale-rear.webp", "A rear view of the Gale Sprat."), ("gale-engine.webp", "The Joeltech engine bay.")],
-    related=["joeltech", "archipelago", "joeltech-phone"])
+        section("In MMORP Racer", "The playable Gale seats two in front and two in back. Its naturally aspirated V8 sits behind the cabin, and the all-wheel-drive system sends 70 percent of its power to the rear axle."),
+        section("Garage", "The Gale can take a hood intake, front splitter, and upgraded rear wing. [[orange-orange|Orange Autos]] supplies its optional turbo diesel."),
+        section("Earlier designs", "The earlier Gale project notes describe a twincharged V8 rated at 1,000 hp with a 0–60 mph time of 3.0 seconds.",
+            "The Gale Sprat design was rated at 1,670 hp and 2.1 seconds to 60 mph, with a 170 hp electric motor driving the front wheels."),
+    ], gallery=[("gale.webp", "The earlier Gale design."), ("gale-sprat.webp", "The Gale Sprat."), ("gale-powertrain.webp", "The earlier Gale powertrain and chassis."), ("gale-rear.webp", "A rear view of the Gale Sprat."), ("gale-engine.webp", "The Joeltech engine bay.")],
+    related=["joeltech", "maelstrom", "mmorp-racer", "archipelago", "joeltech-phone"],
+    aliases=["gale sprat"])
+add("maelstrom", "Joeltech Maelstrom", "joeltech",
+    "Joeltech’s 2,009 hp gas-turbine hybrid, with a jet that helps hold it down.",
+    "maelstrom-racer.webp",
+    alt="A teal Joeltech Maelstrom emitting a blue turbine plume on Dustline Oval",
+    facts=[("Manufacturer", "[[joeltech|Joeltech]]"), ("Turbine output", "2,009 hp at full spool before drivetrain losses"),
+           ("Electric assist", "200 hp per axle"), ("Mass", "1,450 kg"), ("Appears in", "[[mmorp-racer|MMORP Racer]]")],
+    sections=[
+        section("Powertrain", "The Maelstrom sits above the [[gale|Gale]] in Joeltech’s lineup. The centrifugal gas turbine feeds a separate free power turbine that drives the rear axle. Electric motors assist both axles, giving the Maelstrom all-wheel drive."),
+        section("Exhaust and launch control", "The upward exhaust adds downforce and a little forward thrust. Holding the clutch disengaged and pressing the throttle spools the gas turbine with both electric motors off. At high spool, the long blue plume shows Mach diamonds. It shortens when the clutch engages."),
+        section("Engine swap", "The garage offers a naturally aspirated Morris Minor inline-four rated at 67 hp. With that engine fitted, the Maelstrom loses its electric assist and jet plume."),
+    ], related=["joeltech", "gale", "mmorp-racer"], aliases=["gas turbine", "turbine hybrid", "morris minor"])
 add("joeltech-phone", "Joeltech Phone", "joeltech",
     "An outrageously expensive phone with an equally outrageous chip.",
     "joeltech-phone.webp",
@@ -331,3 +368,36 @@ add("joeltech-phone", "Joeltech Phone", "joeltech",
         section("Hardware", "It includes a JTX 6090 mobile chip, described in the project’s tongue-in-cheek lore as making it the fastest phone ever made."),
     ], gallery=[("joeltech-phone-colors.webp", "Joeltech Phone promotional artwork.")],
     related=["joeltech", "gale"])
+
+add("slim-autos", "Slim Autos", "world",
+    "Slim’s car company, represented in MMORP Racer by two very different cars.",
+    "slimrider-racer.webp",
+    alt="The red SlimRider built by Slim Autos on Dustline Oval",
+    facts=[("Owner", "[[slim|Slim]]"), ("In-game manufacturer", "Slim Motorsports"),
+           ("Cars", "[[slimrider|SlimRider]] and [[slim-cruiser|Slim Cruiser]]")],
+    sections=[
+        section("Overview", "[[slim|Slim]] owns Slim Autos. Its cars appear in [[mmorp-racer|MMORP Racer]] under the Slim Motorsports name."),
+        section("Cars", "The [[slimrider|SlimRider]] pairs a 7.2 L V10 with rear-wheel drive. The [[slim-cruiser|Slim Cruiser]] uses a turbocharged inline-four and brings in the rear axle as needed. Both can take a diesel from [[orange-orange|Orange Autos]] in the garage."),
+    ], related=["slim", "slimrider", "slim-cruiser", "orange-orange", "mmorp-racer"],
+    aliases=["slim motorsports"])
+add("slimrider", "SlimRider", "world",
+    "Slim Motorsports’ rear-wheel-drive V10.",
+    "slimrider-racer.webp",
+    alt="A red SlimRider on Dustline Oval",
+    facts=[("Manufacturer", "[[slim-autos|Slim Autos / Slim Motorsports]]"), ("Stock engine", "Naturally aspirated 7.2 L V10"),
+           ("Drive", "Rear-wheel drive"), ("Appears in", "[[mmorp-racer|MMORP Racer]]")],
+    sections=[
+        section("Overview", "The SlimRider is the rear-wheel-drive car from [[slim-autos|Slim Autos]]. Its naturally aspirated V10 sends all its power to the rear wheels."),
+        section("Garage", "The SlimRider has optional aero parts and a hood intake. The [[orange-orange|Orange Autos]] turbo diesel swap uses a side exit for its exhaust."),
+    ], related=["slim-autos", "slim-cruiser", "orange-orange", "mmorp-racer"], aliases=["slim rider", "slim motorsports slimrider"])
+add("slim-cruiser", "Slim Cruiser", "world",
+    "A turbo four-cylinder with SlimRider wheels and on-demand AWD.",
+    "slim-cruiser-racer.webp",
+    alt="A teal Slim Cruiser on Dustline Oval",
+    facts=[("Manufacturer", "[[slim-autos|Slim Autos / Slim Motorsports]]"), ("Stock engine", "2.0 L turbo inline-four"),
+           ("Stock output", "320 hp"), ("Drive", "Front-biased on-demand AWD"), ("Appears in", "[[mmorp-racer|MMORP Racer]]")],
+    sections=[
+        section("Overview", "The Slim Cruiser shares its wheels with the [[slimrider|SlimRider]]. It normally favors the front wheels and engages the rear axle under throttle or when the front wheels slip."),
+        section("Engine swaps", "The garage offers a 2.0 L turbo diesel from [[orange-orange|Orange Autos]] or a 431 hp 3.0 L turbo inline-five from [[joeltech|Joeltech]]."),
+    ], related=["slim-autos", "slimrider", "joeltech", "orange-orange", "mmorp-racer"],
+    aliases=["slimcruiser", "slim motorsports slim cruiser"])
