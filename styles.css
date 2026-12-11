@@ -150,6 +150,7 @@ header nav a:hover, header nav a[aria-current="page"] { border-color: #d9b998; }
 .timeline-item h3, .timeline-item h4 { grid-row: span 2; font-size: 32px; }
 .game-year { display: block; font: 12px Arial, sans-serif; color: var(--muted); letter-spacing: 0; margin-top: 16px; }
 .timeline-item p { font-size: 19px; }
+.game-links { display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px 18px; }
 .game-link { justify-self: start; font: 12px Arial, sans-serif; text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 8px; }
 .contact-page { min-height: 70vh; }
 footer { border-top: 1px solid var(--line); padding: 30px 0; }
