@@ -299,3 +299,10 @@ footer { border-top: 1px solid var(--line); padding: 30px 0; }
     .wiki-invite-art { height: 170px; }
     .wiki-invite-art img { max-height: 165px; }
 }
+
+/* Compact navigation on small tablets */
+@media (min-width: 701px) and (max-width: 850px) {
+    header nav ul { gap: 12px; }
+    header nav a { font-size: 11px; white-space: nowrap; }
+    .header-inner { gap: 12px; }
+}

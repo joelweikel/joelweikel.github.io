@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="description" content="Cinnabar 11 predicted the complete phase list at 84.13% of validation points across 37 binary alloys excluded from training.">
+        <meta name="theme-color" content="#491015">
+        <title>Cinnabar 11 | Joel Weikel</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="styles.css">
+        <script src="script.js" defer></script>
+        <link rel="stylesheet" href="cinnabar.css">
+        <script src="cinnabar.js" defer></script>
+        <noscript>
+            <style>@media(max-width:700px){header nav{display:block;position:static}header nav ul{display:flex;flex-wrap:wrap;gap:5px 20px;padding:0 0 20px}header nav a{font-size:12px}.header-inner{flex-wrap:wrap;padding-top:15px}.menu-toggle{display:none}}</style>
+        </noscript>
+    </head>
+    <body class="cinnabar">
+        <a class="skip-link" href="#main">Skip to content</a>
+        <!-- Header is included here so navigation also works without Javascript. -->
+        <div id="header-placeholder">
+            <header>
+                <div class="container header-inner">
+                    <a class="site-title" href="index.html">Joel Weikel<span class="title-dot">.</span></a>
+                    <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mainNav">Menu <span aria-hidden="true">+</span></button>
+                    <nav id="mainNav" aria-label="Main navigation">
+                        <ul>
+                            <li>
+                                <a href="index.html">About</a>
+                            </li>
+                            <li>
+                                <a href="janthina-drone.html">Drone</a>
+                            </li>
+                            <li>
+                                <a href="metals.html">Foundry</a>
+                            </li>
+                            <li>
+                                <a href="games.html">Games</a>
+                            </li>
+                            <li>
+                                <a href="ml.html" aria-current="location">ML projects</a>
+                            </li>
+                            <li>
+                                <a href="projects.html">More projects</a>
+                            </li>
+                            <li>
+                                <a href="Resume.pdf">Résumé ↗</a>
+                            </li>
+                        </ul>
+                    </nav>
+                </div>
+            </header>
+        </div>
+        <main id="main">
+            <section class="flight-scroll" aria-label="Cinnabar 11 introduction">
+                <div class="flight-hero field">
+                    <canvas aria-hidden="true"></canvas>
+                    <div class="container flight-copy">
+                        <a class="eyebrow" href="ml.html">ML projects</a>
+                        <h1>Cinnabar <i>11</i></h1>
+                        <p>Cinnabar predicts which phases are stable<br class="wide"> in an alloy at a given temperature and composition.</p>
+                        <a class="text-link" href="#benchmarks">Validation results <span>↓</span></a>
+                    </div>
+                    <div class="container flight-bottom">
+                        <span>Joel Weikel</span>
+                        <button id="motion" hidden>Pause motion</button>
+                    </div>
+                </div>
+            </section>
+            <div class="story-surface">
+                <div class="container">
+                    <section id="benchmarks" class="chapter validation">
+                        <div class="score-intro">
+                            <h2><span>84.13%</span> exact phase accuracy</h2>
+                            <div>
+                                <p class="intro">Cinnabar 11 predicted the complete set of stable phases at <strong>21,572 of 25,641 points</strong> across 37 binary systems it was never trained on.</p>
+                                <p>I held out entire element pairs, including gold–nickel, nickel–zirconium and titanium–vanadium. The model had seen each element in other combinations. I used these 37 systems to evaluate design choices during development.</p>
+                            </div>
+                        </div>
+                        <details class="pairs">
+                            <summary>Validation data and results for all 37 systems</summary>
+                            <p>Each system contributed 693 points at one atmosphere. I evaluated 33 temperatures across the range of each assessment and 21 compositions from 0 to 100 atomic percent of the second element in 5% increments.</p>
+                            <p>I compared predictions with equilibria calculated using pycalphad and the <a href="https://doi.org/10.1016/j.calphad.2025.102833">SGTE binary assessments</a>. An exact match requires every reference phase, including repeated phases at different compositions, with no extra phases. The score measures phase identity at each point. It does not measure phase fractions or the percentage of entirely correct diagrams.</p>
+                            <a class="text-link" href="cinnabar-validation.csv" download>Download per-system results and source filenames (CSV) ↓</a>
+                            <div class="pair-table" tabindex="0" role="region" aria-label="Validation results by element pair">
+                                <table>
+                                    <thead><tr><th>Pair</th><th>Range (K)</th><th>Matches</th><th>Accuracy</th></tr></thead>
+                                    <tbody>
+                                    <tr><th scope="row">Ag–Ca</th><td>300–2975</td><td>479 / 693</td><td>69.12%</td></tr>
+                                    <tr><th scope="row">Ag–Nb</th><td>300–2975</td><td>637 / 693</td><td>91.92%</td></tr>
+                                    <tr><th scope="row">Ag–Y</th><td>300–2975</td><td>605 / 693</td><td>87.30%</td></tr>
+                                    <tr><th scope="row">Al–Am</th><td>300–2875</td><td>427 / 693</td><td>61.62%</td></tr>
+                                    <tr><th scope="row">Al–As</th><td>300–1175</td><td>690 / 693</td><td>99.57%</td></tr>
+                                    <tr><th scope="row">Al–W</th><td>300–2875</td><td>459 / 693</td><td>66.23%</td></tr>
+                                    <tr><th scope="row">Au–In</th><td>300–3175</td><td>604 / 693</td><td>87.16%</td></tr>
+                                    <tr><th scope="row">Au–Ni</th><td>300–2975</td><td>624 / 693</td><td>90.04%</td></tr>
+                                    <tr><th scope="row">Ca–Cu</th><td>300–3000</td><td>490 / 693</td><td>70.71%</td></tr>
+                                    <tr><th scope="row">Cd–Fe</th><td>300–1575</td><td>693 / 693</td><td>100.00%</td></tr>
+                                    <tr><th scope="row">Cd–Sr</th><td>300–1575</td><td>434 / 693</td><td>62.63%</td></tr>
+                                    <tr><th scope="row">Cd–V</th><td>300–1575</td><td>693 / 693</td><td>100.00%</td></tr>
+                                    <tr><th scope="row">C–Co</th><td>300–4000</td><td>656 / 693</td><td>94.66%</td></tr>
+                                    <tr><th scope="row">Cr–Ga</th><td>300–3975</td><td>489 / 693</td><td>70.56%</td></tr>
+                                    <tr><th scope="row">Cr–V</th><td>300–3975</td><td>676 / 693</td><td>97.55%</td></tr>
+                                    <tr><th scope="row">Cu–Ta</th><td>300–3175</td><td>665 / 693</td><td>95.96%</td></tr>
+                                    <tr><th scope="row">Ge–Pb</th><td>300–2075</td><td>683 / 693</td><td>98.56%</td></tr>
+                                    <tr><th scope="row">Ge–Ru</th><td>300–3175</td><td>529 / 693</td><td>76.33%</td></tr>
+                                    <tr><th scope="row">Ge–Tl</th><td>300–1800</td><td>684 / 693</td><td>98.70%</td></tr>
+                                    <tr><th scope="row">As–In</th><td>300–1175</td><td>667 / 693</td><td>96.25%</td></tr>
+                                    <tr><th scope="row">Na–Sr</th><td>300–2275</td><td>676 / 693</td><td>97.55%</td></tr>
+                                    <tr><th scope="row">H–Ni</th><td>300–2975</td><td>660 / 693</td><td>95.24%</td></tr>
+                                    <tr><th scope="row">Ni–Zr</th><td>300–2975</td><td>419 / 693</td><td>60.46%</td></tr>
+                                    <tr><th scope="row">As–Pb</th><td>300–1175</td><td>639 / 693</td><td>92.21%</td></tr>
+                                    <tr><th scope="row">Pb–U</th><td>300–2075</td><td>520 / 693</td><td>75.04%</td></tr>
+                                    <tr><th scope="row">Sc–Si</th><td>300–3175</td><td>617 / 693</td><td>89.03%</td></tr>
+                                    <tr><th scope="row">B–Si</th><td>300–3575</td><td>361 / 693</td><td>52.09%</td></tr>
+                                    <tr><th scope="row">C–Si</th><td>300–3575</td><td>612 / 693</td><td>88.31%</td></tr>
+                                    <tr><th scope="row">Si–Tl</th><td>300–1800</td><td>682 / 693</td><td>98.41%</td></tr>
+                                    <tr><th scope="row">Th–Zn</th><td>300–1675</td><td>439 / 693</td><td>63.35%</td></tr>
+                                    <tr><th scope="row">C–Ti</th><td>300–3975</td><td>562 / 693</td><td>81.10%</td></tr>
+                                    <tr><th scope="row">Ti–V</th><td>300–4000</td><td>665 / 693</td><td>95.96%</td></tr>
+                                    <tr><th scope="row">Ti–Zn</th><td>300–1675</td><td>417 / 693</td><td>60.17%</td></tr>
+                                    <tr><th scope="row">U–W</th><td>300–2975</td><td>608 / 693</td><td>87.73%</td></tr>
+                                    <tr><th scope="row">C–V</th><td>300–3975</td><td>624 / 693</td><td>90.04%</td></tr>
+                                    <tr><th scope="row">C–W</th><td>300–4000</td><td>652 / 693</td><td>94.08%</td></tr>
+                                    <tr><th scope="row">N–Zr</th><td>300–4000</td><td>535 / 693</td><td>77.20%</td></tr>
+                                    </tbody>
+                                    <tfoot><tr><th>All 37</th><td></td><td>21,572 / 25,641</td><td>84.13%</td></tr></tfoot>
+                                </table>
+                            </div>
+                        </details>
+                        <h3>Validation accuracy across selected versions</h3>
+                        <figure class="plot" id="history">
+                            <div class="options" role="group" aria-label="Validation region"></div>
+                            <div class="bars"></div>
+                            <figcaption aria-live="polite"></figcaption>
+                        </figure>
+                        <p class="body-copy">Cinnabar 11 matched the full phase list at 84.13% of validation points. In regions where multiple phases coexist, it averaged 68.93% exact accuracy across the 36 systems with those regions.</p>
+                    </section>
+
+                    <section class="chapter training">
+                        <h2>Model and training</h2>
+                        <dl class="training-stats">
+                            <div><dt>Learned parameters</dt><dd>6,127,945</dd></div>
+                            <div><dt>Binary alloy systems</dt><dd>360</dd></div>
+                            <div><dt>Transfer checkpoint</dt><dd>198,000 <small>steps</small></dd></div>
+                            <div><dt>Residual networks</dt><dd>500 <small>epochs</small></dd></div>
+                        </dl>
+                        <figure class="dataset-size">
+                            <figcaption>Training data by equilibrium point</figcaption>
+                            <div class="data-row">
+                                <span>Synthetic alloys</span><strong>6,881,280</strong>
+                                <div class="track"><div></div></div>
+                            </div>
+                            <div class="data-row assessed">
+                                <span>Real alloy systems</span><strong>219,072</strong>
+                                <div class="track"><div></div></div>
+                            </div>
+                        </figure>
+                        <div class="training-copy">
+                            <div>
+                                <h3>Synthetic alloys</h3>
+                                <p>I blended properties of chemically related elements to create fictional alloys, then calculated which combination of phases had the lowest Gibbs free energy.</p>
+                                <p>There were 81,920 records, each having four temperatures and 21 compositions.</p>
+                            </div>
+                            <div>
+                                <h3>Real alloy systems</h3>
+                                <p>I used published thermodynamic assessments for 360 element pairs. The training data included 10,432 temperature slices with 21 compositions per slice.</p>
+                                <p>After pretraining, I froze the transformer and trained four energy predictors on these systems for 74,000 steps.</p>
+                            </div>
+                        </div>
+                    </section>
+                    <section class="chapter curriculum" aria-labelledby="curriculum-title">
+                        <h2 id="curriculum-title">Curriculum learning</h2>
+                        <p class="intro">This model was trained using curriculum learning. I introduced the physics in eight stages, starting with ideal mixing and gradually adding phase separation, melting and compound formation.</p>
+                        <figure class="progress-plot" id="progress">
+                            <div class="trace-tools">
+                                <div class="options" role="group" aria-label="Synthetic training metric">
+                                    <button aria-pressed="true">Energy error</button>
+                                    <button aria-pressed="false">Phase accuracy</button>
+                                </div>
+                                <div class="progress-controls">
+                                    <label for="lesson">Stage</label>
+                                    <select id="lesson">
+                                        <option>1 · Ideal mixing</option>
+                                        <option>2 · Phase separation</option>
+                                        <option>3 · Asymmetric mixing</option>
+                                        <option>4 · Solid and liquid</option>
+                                        <option>5 · Competing solids</option>
+                                        <option>6 · Fixed compounds</option>
+                                        <option>7 · Ordered phases</option>
+                                        <option selected>8 · Liquid interactions</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="trace">
+                                <div class="trace-area">
+                                    <svg viewBox="0 0 1000 240" preserveAspectRatio="none" aria-hidden="true">
+                                        <path class="area"></path>
+                                        <path class="curve"></path>
+                                    </svg>
+                                    <div class="readings" aria-hidden="true"></div>
+                                    <div class="cursor"></div>
+                                    <input type="range" min="0" step="1" aria-label="Inspect a training checkpoint">
+                                </div>
+                            </div>
+                            <output class="step-value"></output>
+                            <figcaption>Dotted lines mark stage changes. Each new stage tests a different set of synthetic alloys.</figcaption>
+                        </figure>
+                        <details class="lessons">
+                            <summary>Stage breakdown and training details</summary>
+                            <p>Before advancing, the model had to pass a second evaluation on a separate synthetic set and repeat tests from earlier stages. I kept examples from those stages in later batches.</p>
+                            <ol>
+                                <li><span>Ideal mixing in a face-centered cubic solid</span><b>1,000 steps</b></li>
+                                <li><span>Interactions that can separate a mixture into two phases</span><b>1,500 steps</b></li>
+                                <li><span>Asymmetric, temperature-dependent mixing</span><b>9,000 steps</b></li>
+                                <li><span>Competition between solid and liquid</span><b>13,500 steps</b></li>
+                                <li><span>A second solid structure, body-centered cubic</span><b>10,500 steps</b></li>
+                                <li><span>Compounds with fixed element ratios</span><b>13,500 steps</b></li>
+                                <li><span>Hexagonal solids, ordered phases and multiple compounds</span><b>15,000 steps</b></li>
+                                <li><span>Liquid interactions interpolated from compatible training assessments</span><b>60,000 steps</b></li>
+                            </ol>
+                            <p>Over 124,000 updates, the model sampled 24 records per step for a total of 2,976,000 draws, including repeats. In the last stage, mean absolute Gibbs energy error fell from 577.11 to 61.42 J/mol of atoms. Exact phase accuracy rose from 84.28% to 98.26% on that stage’s synthetic evaluation set and reached 98.34% on the separate confirmation set.</p>
+                            <p>Separately, the two residual networks each trained for 500 epochs on 2,311 phase energy curves. The four thermal networks trained for 540 updates each using 6,210 liquidus and 6,276 solidus targets.</p>
+                            <a class="text-link" href="cinnabar-curriculum.csv" download>Download all 93 checkpoints (CSV) ↓</a>
+                        </details>
+                    </section>
+                    <section id="architecture" class="chapter">
+                        <h2>Model Architecture</h2>
+                        <p class="intro">Cinnabar predicts the Gibbs free energy of each candidate phase as temperature and composition change. The equilibrium solver then finds the phase or mixture of phases with the lowest total Gibbs free energy.</p>
+                        <figure class="diagram">
+                            <div class="pipeline" role="group" aria-label="Select a stage of Cinnabar’s prediction">
+                                <div class="lane energy" aria-hidden="true"><span>Phase energies</span></div>
+                                <div class="lane thermal" aria-hidden="true"><span>Thermal estimates</span></div>
+                                <svg class="wires" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true">
+                                    <defs>
+                                        <marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto">
+                                            <path d="M0 0L10 5L0 10L2.5 5Z" fill="#77352e"/>
+                                        </marker>
+                                    </defs>
+                                    <g marker-end="url(#tip)">
+                                        <path d="M500 60V82H250V142"/>
+                                        <path d="M500 82H750V142"/>
+                                        <path d="M250 208V255"/>
+                                        <path d="M750 208V255"/>
+                                        <path class="join-left" d="M250 325V386H481"/>
+                                        <path class="join-right" d="M750 325V386H519"/>
+                                        <path d="M500 405V437"/>
+                                        <path d="M500 503V540"/>
+                                    </g>
+                                    <circle cx="500" cy="82" r="4" fill="#77352e"/>
+                                </svg>
+                                <button class="pair" aria-pressed="true" data-title="Element pair" data-note="Two element symbols identify the alloy. Cinnabar uses properties such as atomic radius and melting point to propose possible phases.">
+                                    <span class="elements" aria-hidden="true"><i>A</i><i>B</i></span>Element pair
+                                </button>
+                                <button class="encoder" aria-pressed="false" data-title="Transformer" data-note="Four transformer layers with six attention heads each encode the elements and candidate phases. The model reuses that representation across temperatures and compositions.">
+                                    Transformer <small>4 layers · 6 heads</small>
+                                    <span class="heads" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+                                </button>
+                                <button class="decoder" aria-pressed="false" data-title="Gibbs energy" data-note="Four readouts estimate how the Gibbs energy of each phase varies with composition and temperature. For familiar systems, residual networks refine those curves.">
+                                    <span class="taper">Gibbs decoder</span>
+                                    <small>4 energy readouts</small>
+                                </button>
+                                <button class="networks" aria-pressed="false" data-title="Thermal networks" data-note="Four networks estimate the liquidus at 39 compositions. The liquidus is the temperature above which the alloy is fully liquid.">
+                                    Thermal networks
+                                    <span class="members" aria-hidden="true"><i>1</i><i>2</i><i>3</i><i>4</i></span>
+                                </button>
+                                <button class="correction" aria-pressed="false" data-title="Liquidus correction" data-note="For some unfamiliar pairs, Cinnabar compares the liquid energy with competing solids at the estimated liquidus. It adjusts compound stability or liquid mixing when the curves disagree.">
+                                    <span class="taper">Liquidus estimate</span>
+                                    <small>39 compositions</small>
+                                </button>
+                                <button class="merge" aria-label="Energy correction" aria-pressed="false" data-title="Energy correction" data-note="Version 11 can shift compound energies by up to 4 kJ per mole of atoms or adjust liquid mixing by up to 3.5 kJ per mole of atoms. Familiar pairs keep their original curves.">+</button>
+                                <button class="solver" aria-pressed="false" data-title="Equilibrium solver" data-note="At the requested temperature and composition, the solver finds the lowest Gibbs energy available to the alloy. A mixture can have lower energy than either phase alone.">
+                                    <svg viewBox="0 0 100 46" aria-hidden="true">
+                                        <path d="M2 6 Q27 67 61 3 M42 4 Q67 61 98 9" fill="none" stroke="currentColor" stroke-width="2"/>
+                                        <path d="M28 35 L70 31" stroke="currentColor" stroke-width="2" stroke-dasharray="4 2"/>
+                                        <circle cx="28" cy="35" r="3"/><circle cx="70" cy="31" r="3"/>
+                                    </svg>
+                                    Equilibrium solver
+                                </button>
+                                <button class="output" aria-pressed="false" data-title="Phase fractions" data-note="The solver reports the stable phases, the composition of each phase and its fraction of the alloy. If a candidate phase is missing, the prediction can miss an entire region of the phase diagram.">
+                                    Phases and amounts
+                                </button>
+                            </div>
+                            <figcaption aria-live="polite"><strong>Element pair</strong><span>Select a stage for details.</span></figcaption>
+                        </figure>
+                    </section>
+
+                    <section id="external" class="chapter">
+                        <h2>External benchmark</h2>
+                        <p class="intro">For a separate comparison with Roost, XGBoost and CrabNet, I tested whether each model could identify one solid and one liquid phase together. I used 3,868 literature observations from 405 binary systems in ORCHID.</p>
+                        <figure class="plot" id="comparison">
+                            <div class="options" role="group" aria-label="Comparison metric"></div>
+                            <div class="bars"></div>
+                            <figcaption aria-live="polite"></figcaption>
+                        </figure>
+                        <p class="body-copy">Cinnabar scored 58.23% F1, compared with 44.74% for Roost, the strongest of the three trained classifiers. Both Cinnabar and CrabNet use transformers. Cinnabar is the only model in this comparison that combines transformer-based Gibbs energy predictions with an equilibrium solver.</p>
+                        <p class="body-copy">These results suggest that pairing a transformer with a thermodynamic solver is a promising way to improve phase prediction.</p>
+                        <details>
+                            <summary>How I ran the comparison</summary>
+                            <p>I trained temperature-adapted versions of <a href="https://github.com/anthony-wang/CrabNet">CrabNet</a> and <a href="https://github.com/CompRhys/roost">Roost</a>, plus XGBoost, on 198,208 calculated points. I used 72 of the 360 training pairs to pick thresholds and training durations, then refit on all 360. I compared those runs with archived Cinnabar predictions.</p>
+                            <p>Cinnabar also uses synthetic pretraining, thermodynamic reference data and an equilibrium solver. These scores describe one run per model on a repeatedly used panel. The whiskers show 95% intervals from 5,000 resamples of whole alloy systems.</p>
+                            <a class="text-link" href="cinnabar-results.csv" download>Download aggregate results (CSV) ↓</a>
+                        </details>
+                    </section>
+                    <section class="chapter opening">
+                        <h2>Future plans</h2>
+                        <div class="body-copy">
+                            <p>I’m developing the next generation of Cinnabar for phase prediction, with a larger transformer and a much larger training dataset.</p>
+                            <p>Once that model is complete, I’ll train a companion model to predict material properties from the phases and their relative amounts.</p>
+                            <p class="small-note">I filtered and scored <a href="https://doi.org/10.5281/zenodo.24909104">ORCHID-Assemblages v2026.10.1</a>, © 2026 R. Arróyave, J. E. Saal and D. Shin. Calculated training data draw on <a href="https://doi.org/10.1016/j.calphad.2025.102833">B. Hallstedt’s SGTE binary collection</a>. Both datasets are credited under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. <a href="https://github.com/orchid-calphad/orchid-data/blob/main/NOTICE.md">Source notices</a>.</p>
+                            <a class="text-link" href="ml.html">← All ML projects</a>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <div class="container footer-inner">
+                <a href="index.html">Joel Weikel</a>
+                <p>Made in Greensboro, North Carolina.</p>
+                <a href="contact.html">Get in touch ↗</a>
+                <small>© 2026 Joel Weikel</small>
+            </div>
+        </footer>
+    </body>
+</html>
